@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-label="16S rRNA 扩增子测序分析流程总览">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF7FF"/>
+      <stop offset="40%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <linearGradient id="topbar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="50%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrowSmall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/>
+    </marker>
+    <style>
+      .title { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 34px; font-weight: 700; fill: #0F172A; letter-spacing: -0.5px; }
+      .subtitle { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 16px; fill: #475569; }
+      .eyebrow { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; fill: #0369A1; }
+      .name { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0F172A; }
+      .name-sub { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 12px; fill: #64748B; }
+      .stage { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 15.5px; font-weight: 700; fill: #FFFFFF; }
+      .card-title { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 17px; font-weight: 600; fill: #0F172A; }
+      .card-title-wide { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 18px; font-weight: 600; fill: #0F172A; }
+      .card-line { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 13.5px; fill: #475569; }
+      .card-line-wide { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 14px; fill: #475569; }
+      .footer { font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', Arial, sans-serif; font-size: 12px; fill: #64748B; }
+      .emoji { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+  <rect width="1200" height="820" fill="url(#bg)"/>
+  <rect width="1200" height="6" fill="url(#topbar)"/>
+  <g>
+    <rect x="40" y="28" width="200" height="26" rx="13" fill="#E0F2FE" stroke="#BAE6FD"/>
+    <text x="140" y="45" text-anchor="middle" class="eyebrow">16S rRNA AMPLICON WORKFLOW</text>
+    <text x="40" y="90" class="title">16S rRNA 扩增子测序分析流程</text>
+    <text x="40" y="120" class="subtitle">从双端 FASTQ 到物种注释、多样性分析与 LEfSe 差异分析</text>
+    <text x="1160" y="66" text-anchor="end" class="name">xiaoyang</text>
+    <text x="1160" y="88" text-anchor="end" class="name-sub">GitHub · @xiaoyang-geek</text>
+    <line x1="40" y1="146" x2="1160" y2="146" stroke="#E2E8F0" stroke-width="1.4"/>
+  </g>
+  <g>
+    <rect x="30" y="166" width="1140" height="172" rx="24" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.4"/>
+    <rect x="48" y="178" width="184" height="28" rx="14" fill="#0284C7"/>
+    <text x="140.0" y="197" text-anchor="middle" class="stage">① 数据准备与质控</text>
+    <g>
+      <rect x="54" y="216" width="200" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="88" cy="254" r="18" fill="#DBEAFE"/>
+      <text x="88" y="254" class="emoji" font-size="16">🧬</text>
+      <text x="114" y="250" class="card-title">双端 FASTQ</text>
+      <text x="114" y="276" class="card-line">fq/ + sample_group.txt</text>
+    </g>
+    <line x1="256" y1="266.0" x2="273" y2="266.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowSmall)"/>
+    <g>
+      <rect x="277" y="216" width="200" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="311" cy="254" r="18" fill="#DBEAFE"/>
+      <text x="311" y="254" class="emoji" font-size="16">📝</text>
+      <text x="337" y="250" class="card-title">生成 manifest</text>
+      <text x="337" y="276" class="card-line">manifest.txt</text>
+    </g>
+    <line x1="479" y1="266.0" x2="496" y2="266.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowSmall)"/>
+    <g>
+      <rect x="500" y="216" width="200" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="534" cy="254" r="18" fill="#DBEAFE"/>
+      <text x="534" y="254" class="emoji" font-size="16">📥</text>
+      <text x="560" y="250" class="card-title">导入 QIIME 2</text>
+      <text x="560" y="276" class="card-line">demuxed.qza</text>
+    </g>
+    <line x1="702" y1="266.0" x2="719" y2="266.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowSmall)"/>
+    <g>
+      <rect x="723" y="216" width="200" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="757" cy="254" r="18" fill="#DBEAFE"/>
+      <text x="757" y="254" class="emoji" font-size="16">✂️</text>
+      <text x="783" y="250" class="card-title">质控与去噪</text>
+      <text x="783" y="276" class="card-line">cutadapt → DADA2</text>
+    </g>
+    <line x1="925" y1="266.0" x2="942" y2="266.0" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowSmall)"/>
+    <g>
+      <rect x="946" y="216" width="200" height="100" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="980" cy="254" r="18" fill="#DBEAFE"/>
+      <text x="980" y="254" class="emoji" font-size="16">📊</text>
+      <text x="1006" y="250" class="card-title">ASV 特征表</text>
+      <text x="1006" y="276" class="card-line">feature-table.qza</text>
+    </g>
+  </g>
+  <line x1="600" y1="340" x2="600" y2="355" stroke="#94A3B8" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="30" y="358" width="1140" height="178" rx="24" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="1.4"/>
+    <rect x="48" y="370" width="232" height="28" rx="14" fill="#7C3AED"/>
+    <text x="164.0" y="389" text-anchor="middle" class="stage">② 物种注释与特征表准备</text>
+    <g>
+      <rect x="54" y="410" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="92" cy="452" r="20" fill="#EDE9FE"/>
+      <text x="92" y="452" class="emoji" font-size="18">🦠</text>
+      <text x="120" y="448" class="card-title-wide">物种注释</text>
+      <text x="120" y="474" class="card-line-wide">SILVA 138 · classify-sklearn</text>
+    </g>
+    <g>
+      <rect x="333" y="410" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="371" cy="452" r="20" fill="#EDE9FE"/>
+      <text x="371" y="452" class="emoji" font-size="18">📝</text>
+      <text x="399" y="448" class="card-title-wide">注释整理</text>
+      <text x="399" y="474" class="card-line-wide">taxonomy_modified.tsv</text>
+    </g>
+    <g>
+      <rect x="612" y="410" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="650" cy="452" r="20" fill="#EDE9FE"/>
+      <text x="650" y="452" class="emoji" font-size="18">📐</text>
+      <text x="678" y="448" class="card-title-wide">特征表处理</text>
+      <text x="678" y="474" class="card-line-wide">抽平 + Hellinger 标准化</text>
+    </g>
+    <g>
+      <rect x="891" y="410" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="929" cy="452" r="20" fill="#EDE9FE"/>
+      <text x="929" y="452" class="emoji" font-size="18">🌳</text>
+      <text x="957" y="448" class="card-title-wide">系统发育树</text>
+      <text x="957" y="474" class="card-line-wide">MAFFT + FastTree</text>
+    </g>
+  </g>
+  <line x1="311" y1="462" x2="329" y2="462" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowSmall)"/>
+  <line x1="600" y1="538" x2="600" y2="553" stroke="#94A3B8" stroke-width="2.8" stroke-linecap="round" marker-end="url(#arrow)"/>
+  <g>
+    <rect x="30" y="556" width="1140" height="178" rx="24" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.4"/>
+    <rect x="48" y="568" width="218" height="28" rx="14" fill="#EA580C"/>
+    <text x="157.0" y="587" text-anchor="middle" class="stage">③ 下游分析与结果展示</text>
+    <g>
+      <rect x="54" y="608" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="92" cy="650" r="20" fill="#FFEDD5"/>
+      <text x="92" y="650" class="emoji" font-size="18">📈</text>
+      <text x="120" y="646" class="card-title-wide">Alpha 多样性</text>
+      <text x="120" y="672" class="card-line-wide">稀释曲线 + 箱线图</text>
+    </g>
+    <g>
+      <rect x="333" y="608" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="371" cy="650" r="20" fill="#FFEDD5"/>
+      <text x="371" y="650" class="emoji" font-size="18">📉</text>
+      <text x="399" y="646" class="card-title-wide">Beta 多样性</text>
+      <text x="399" y="672" class="card-line-wide">PCA / PCoA / NMDS</text>
+    </g>
+    <g>
+      <rect x="612" y="608" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="650" cy="650" r="20" fill="#FFEDD5"/>
+      <text x="650" y="650" class="emoji" font-size="18">🎨</text>
+      <text x="678" y="646" class="card-title-wide">物种组成可视化</text>
+      <text x="678" y="672" class="card-line-wide">Venn + 堆叠柱状图</text>
+    </g>
+    <g>
+      <rect x="891" y="608" width="255" height="104" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.1" filter="url(#shadow)"/>
+      <circle cx="929" cy="650" r="20" fill="#FFEDD5"/>
+      <text x="929" y="650" class="emoji" font-size="18">🎯</text>
+      <text x="957" y="646" class="card-title-wide">LEfSe 差异分析</text>
+      <text x="957" y="672" class="card-line-wide">LDA score + 分支图</text>
+    </g>
+  </g>
+  <g>
+    <line x1="40" y1="764" x2="1160" y2="764" stroke="#E2E8F0" stroke-width="1.4"/>
+    <text x="40" y="790" class="footer">github.com/xiaoyang-geek/16s-analysis</text>
+    <text x="1160" y="790" text-anchor="end" class="footer">QIIME 2 2023.5 · R 4.2 · LEfSe</text>
+  </g>
+</svg>

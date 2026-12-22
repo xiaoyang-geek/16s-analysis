@@ -35,6 +35,14 @@
 
 ### 0.2 流程总览
 
+![16S rRNA 扩增子分析流程总览](images/16s-pipeline.png)
+
+> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。  
+> 可编辑矢量图：[16s-pipeline.svg](images/16s-pipeline.svg)。
+
+<details>
+<summary>查看各阶段脚本与输入/输出明细</summary>
+
 | 阶段 | 主要工具 / 脚本 | 关键输入 | 关键输出 |
 | --- | --- | --- | --- |
 | 输入准备 | `generate_manifestfile.R` | `fq/`、`sample_group.txt` | `output/manifest.txt` |
@@ -49,6 +57,8 @@
 | Beta 多样性 | `beta_diversity_*.R` | `feature-table_norm.txt`、分组表 | PCA / PCoA / NMDS / ANOSIM 图 |
 | 物种组成 | `venn_plot.R`、`taxon_stack_barplot.R` | 特征表、分组表、注释表 | Venn 图、堆叠柱状图 |
 | 差异分析 | `generate_lefse_input.R`、`run_lefse.sh` | 抽平表、分组表、注释表 | LDA score 图、LEfSe 分支图 |
+
+</details>
 
 ### 0.3 目录约定
 

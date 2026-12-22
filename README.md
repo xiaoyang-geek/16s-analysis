@@ -32,25 +32,11 @@
 
 ## 流程总览
 
-```mermaid
-flowchart TD
-    A["双端 FASTQ<br/>+ sample_group.txt"] --> B["generate_manifestfile.R<br/>生成 manifest.txt"]
-    B --> C["qiime_import.sh<br/>导入 QIIME 2"]
-    C --> D["qiime_cutadapt.sh<br/>去除引物"]
-    D --> E["qiime_denoise.sh<br/>DADA2 去噪"]
-    E --> F["feature-table.qza<br/>feature-seq.qza"]
-    F --> G["qiime_feature_classifier.sh<br/>SILVA 物种注释"]
-    F --> H["generate_phylogenetic_tree.sh<br/>系统发育树"]
-    F --> I["get_rare_max_depth +<br/>alpha_rarefaction.sh"]
-    F --> J["rare_feature_table.R<br/>抽平"]
-    J --> K["norm_feature_table.R<br/>Hellinger 标准化"]
-    K --> L["beta_diversity_*.R<br/>PCA / PCoA / NMDS / ANOSIM"]
-    G --> M["modified_taxonomy_table.R<br/>taxonomy_modified.tsv"]
-    M --> N["generate_lefse_input.R<br/>LEfSe 输入"]
-    N --> O["run_lefse.sh<br/>LDA score + 分支图"]
-    M --> P["taxon_stack_barplot.R<br/>物种组成堆叠图"]
-    E --> Q["venn_plot.R<br/>分组 Venn 图"]
-```
+
+![16S rRNA 扩增子分析流程总览](docs/images/16s-pipeline.png)
+
+> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。  
+> 图中省略了每个脚本的参数；完整脚本与输入/输出说明见下方[脚本索引](#脚本索引)和[笔记](docs/16S-amplicon-analysis-notes.md)。可编辑矢量图：[16s-pipeline.svg](docs/images/16s-pipeline.svg)。
 
 ## 仓库结构
 
@@ -59,13 +45,17 @@ flowchart TD
 ├── README.md
 ├── docs/
 │   ├── 16S-amplicon-analysis-notes.md    # 整理后的完整 Markdown 笔记
-│   └── 16S-amplicon-analysis-notes.pdf   # 原始 PDF 版笔记（仅替换示例路径中的用户名；链接以 Markdown 版为准）
+│   ├── 16S-amplicon-analysis-notes.pdf   # 原始 PDF 版笔记（仅替换示例路径中的用户名；链接以 Markdown 版为准）
+│   └── images/
+│       ├── 16s-pipeline.png              # 流程总览图（2x PNG）
+│       └── 16s-pipeline.svg              # 流程总览图（可编辑 SVG）
 ├── environment/
 │   ├── qiime2-2023.5-py38-linux-conda.yml
 │   └── install_r_packages.R
 ├── examples/
 │   └── sample_group.txt                  # 仅演示输入格式
 ├── scripts/                              # 23 个流程脚本
+├── .gitattributes
 └── .gitignore
 ```
 
