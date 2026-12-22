@@ -2,6 +2,8 @@
 
 > 从双端 FASTQ 到物种注释、多样性分析、群落可视化与 LEfSe 差异分析的学习笔记与可复用流程。
 
+> 作者：xiaoyang · GitHub: [@xiaoyang-geek](https://github.com/xiaoyang-geek)
+
 ![QIIME 2](https://img.shields.io/badge/QIIME%202-2023.5-2f6f9f)
 ![R](https://img.shields.io/badge/R-4.2-276DC3?logo=r&logoColor=white)
 ![LEfSe](https://img.shields.io/badge/LEfSe-bioconda-2E8B57)
