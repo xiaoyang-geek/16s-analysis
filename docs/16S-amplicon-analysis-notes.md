@@ -37,7 +37,8 @@
 
 ![16S rRNA 扩增子分析流程总览](images/16s-pipeline.png)
 
-> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。  
+> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。
+>
 > 可编辑矢量图：[16s-pipeline.svg](images/16s-pipeline.svg)。
 
 <details>

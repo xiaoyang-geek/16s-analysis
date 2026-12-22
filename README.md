@@ -35,7 +35,8 @@
 
 ![16S rRNA 扩增子分析流程总览](docs/images/16s-pipeline.png)
 
-> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。  
+> ① 数据准备与质控 → ② 物种注释与特征表准备 → ③ 下游分析与结果展示。
+>
 > 图中省略了每个脚本的参数；完整脚本与输入/输出说明见下方[脚本索引](#脚本索引)和[笔记](docs/16S-amplicon-analysis-notes.md)。可编辑矢量图：[16s-pipeline.svg](docs/images/16s-pipeline.svg)。
 
 ## 仓库结构
