@@ -1,0 +1,40 @@
+# Raw sequencing data and large reference files
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+database/
+fq/
+fq1/
+
+# QIIME 2 artifacts and analysis outputs
+*.qza
+*.qzv
+*.biom
+*.nwk
+output/
+output_*/
+manifest.txt
+
+# Generated statistics / logs
+alpha_pairwise_pvalues.csv
+*.log
+
+# R / RStudio state
+.Rhistory
+.RData
+.RData_old
+.Rhistory_old
+.Rproj.user/
+scripts/.RData
+scripts/.Rhistory
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc

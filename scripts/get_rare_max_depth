@@ -1,0 +1,19 @@
+
+
+
+suppressPackageStartupMessages(library(argparse))
+
+docstring = "将抽平的feature table汇总到各个物种水平上"
+myparser <- ArgumentParser(description=docstring, formatter_class="argparse.RawTextHelpFormatter")
+myparser$add_argument("feature_table",nargs=1, default="", help="特征表")
+args <- myparser$parse_args()
+
+
+
+
+# feature_table_tsvfile <- paste0(denoise_outdir,"/export/feature-table.tsv")
+# feature_table_tsvfile <- paste0(denoise_outdir,"/export/feature-table.tsv")
+tmpdf <- read.table(args$feature_table,comment.char = "",skip = 1,sep = "\t",header = T,row.names = 1)
+max_depth_for_rare <- min(colSums(tmpdf))
+
+print(paste0("样本的最低read数为:",max_depth_for_rare,"    ","所以最大的抽样深度设置为:",max_depth_for_rare) )

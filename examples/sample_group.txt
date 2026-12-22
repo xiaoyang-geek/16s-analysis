@@ -1,0 +1,13 @@
+sampleid	group
+S1	Control
+S2	Control
+S3	Control
+S4	Low
+S5	Low
+S6	Low
+S7	Medium
+S8	Medium
+S9	Medium
+S10	High
+S11	High
+S12	High
